@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>활동지 메이커 — 초등 수업 도우미</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3;
+    --surface: #ffffff;
+    --primary: #2d6a4f;
+    --primary-light: #52b788;
+    --accent: #f4a261;
+    --accent2: #e76f51;
+    --text: #1b1b1b;
+    --text-muted: #6b7280;
+    --border: #e5e0d5;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--primary);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  header span {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── INPUT CARD ── */
+  .input-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .input-card h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    header { padding: 16px 20px; }
+    .input-card { padding: 24px 20px; }
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .field select, .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text);
+    background: #faf9f7;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field select:focus, .field input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.15);
+    background: #fff;
+  }
+
+  .field.full { grid-column: 1 / -1; }
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text);
+    background: #faf9f7;
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field textarea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.15);
+    background: #fff;
+  }
+
+  /* ── ACTIVITY TYPE ── */
+  .type-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .type-btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: #faf9f7;
+    font-size: 0.85rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .type-btn:hover { border-color: var(--primary-light); color: var(--primary); }
+  .type-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* ── GENERATE BTN ── */
+  .btn-generate {
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.3);
+  }
+  .btn-generate:hover {
+    background: #1f5437;
+    box-shadow: 0 6px 20px rgba(45,106,79,0.4);
+  }
+  .btn-generate:active { transform: scale(0.99); }
+  .btn-generate:disabled {
+    background: #b0c4b1;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* ── LOADING ── */
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 48px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .loading.show { display: block; }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 4px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading p { color: var(--text-muted); font-size: 0.95rem; }
+  .loading .loading-text { font-weight: 700; color: var(--primary); font-size: 1rem; margin-bottom: 4px; }
+
+  /* ── RESULT ── */
+  .result-area {
+    display: none;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .result-area.show { display: block; }
+
+  .result-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #f7f5f0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .result-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .toolbar-actions { display: flex; gap: 8px; }
+
+  .btn-action {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text);
+  }
+  .btn-action:hover { border-color: var(--primary); color: var(--primary); background: #f0faf4; }
+  .btn-action.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-action.primary:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+
+  /* ── SHEET PREVIEW ── */
+  #sheet-content {
+    padding: 40px 48px;
+    font-family: 'Gowun Dodum', serif;
+    line-height: 1.8;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    header, .input-card, .result-toolbar, .loading { display: none !important; }
+    .result-area { box-shadow: none; border: none; }
+    #sheet-content { padding: 0; }
+    #answer-content { padding: 0; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">📋</div>
+  <div>
+    <h1>활동지 메이커 <span>초등 수업 도우미</span></h1>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="input-card">
+    <h2>✏️ 활동지 정보 입력</h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>학년</label>
+        <select id="grade">
+          <option value="">학년 선택</option>
+          <option>1학년</option><option>2학년</option><option>3학년</option>
+          <option>4학년</option><option>5학년</option><option>6학년</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>교과</label>
+        <select id="subject">
+          <option value="">교과 선택</option>
+          <option>국어</option><option>수학</option><option>사회</option>
+          <option>과학</option><option>도덕</option><option>영어</option>
+          <option>음악</option><option>미술</option><option>체육</option>
+          <option>실과</option><option>창체</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>학습 목표 / 주제</label>
+        <input type="text" id="topic" placeholder="예) 물질이 상태 변화하는 예를 설명할 수 있다. / 분수의 덧셈 / 우리 고장의 자연환경">
+      </div>
+      <div class="field full">
+        <label>📚 교과서 본문 내용 <span style="font-weight:400;color:#aaa;font-size:0.78rem;text-transform:none;letter-spacing:0;">(붙여넣으면 퀄이 확 올라가요)</span></label>
+        <textarea id="textbook" placeholder="교과서 해당 단원 본문, 핵심 개념, 용어 등을 붙여넣어 주세요.&#10;예) 물질은 고체, 액체, 기체의 세 가지 상태로 존재한다. 고체는 모양과 부피가 일정하고…" style="min-height:120px;"></textarea>
+      </div>
+      <div class="field full">
+        <label style="display:flex; align-items:center; gap:10px;">
+          <span>추가 요청사항 (선택)</span>
+          <span style="display:flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:600; color:var(--text-muted); text-transform:none; letter-spacing:0;">
+            문항 수
+            <input type="number" id="question-count" min="1" max="30" placeholder="예) 10"
+              style="width:64px; padding:3px 8px; border:1.5px solid var(--border); border-radius:8px; font-size:0.85rem; font-family:'Noto Sans KR',sans-serif; background:#faf9f7; outline:none; text-align:center;">
+            문항
+          </span>
+        </label>
+        <textarea id="extra" placeholder="예) 빈칸 채우기 포함, 그림 그리는 공간 추가, 어려운 낱말 설명 포함…"></textarea>
+      </div>
+    </div>
+
+    <div>
+      <label style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">활동 유형 (복수 선택)</label>
+      <div class="type-grid" id="type-grid">
+        <button class="type-btn active" data-type="개념 정리">📖 개념 정리</button>
+        <button class="type-btn" data-type="빈칸 채우기">✏️ 빈칸 채우기</button>
+        <button class="type-btn" data-type="OX 퀴즈">⭕ OX 퀴즈</button>
+        <button class="type-btn" data-type="선 잇기">🔗 선 잇기</button>
+        <button class="type-btn" data-type="서술형 문제">📝 서술형</button>
+        <button class="type-btn" data-type="그림/그래픽 활동">🎨 그림 활동</button>
+        <button class="type-btn" data-type="탐구/조사 활동">🔍 탐구 활동</button>
+        <button class="type-btn" data-type="정리 및 소감">💬 정리 소감</button>
+        <button class="type-btn" data-type="5지선다형 문제">🔢 5지선다형</button>
+        <button class="type-btn" data-type="단원평가">📝 단원평가</button>
+      </div>
+    </div>
+
+    <button class="btn-generate" id="gen-btn" onclick="generateSheet()">
+      <span>✨</span> 활동지 만들기
+    </button>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p class="loading-text">AI가 활동지를 만들고 있어요…</p>
+    <p>잠시만 기다려 주세요 (10~20초)</p>
+  </div>
+
+  <div class="result-area" id="result-area">
+    <div class="result-toolbar">
+      <div class="result-title">📄 생성된 활동지</div>
+      <div class="toolbar-actions">
+        <button class="btn-action" onclick="window.print()">🖨️ 인쇄</button>
+        <button class="btn-action" onclick="downloadDocx()">📥 Word 다운로드</button>
+        <button class="btn-action primary" onclick="downloadPdf()">📄 PDF 다운로드</button>
+      </div>
+    </div>
+    <div id="sheet-content"></div>
+    <div id="answer-content"></div>
+  </div>
+
+</div>
+
+<!-- docx -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<!-- html2pdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+// Type toggle
+document.querySelectorAll('.type-btn').forEach(btn => {
+  btn.addEventListener('click', () => btn.classList.toggle('active'));
+});
+
+function getSelectedTypes() {
+  return [...document.querySelectorAll('.type-btn.active')].map(b => b.dataset.type);
+}
+
+async function generateSheet() {
+  const grade = document.getElementById('grade').value;
+  const subject = document.getElementById('subject').value;
+  const topic = document.getElementById('topic').value.trim();
+  const textbook = document.getElementById('textbook').value.trim();
+  const questionCount = document.getElementById('question-count').value.trim();
+  const extra = document.getElementById('extra').value.trim();
+  const types = getSelectedTypes();
+
+  if (!topic) { alert('학습 목표 또는 주제를 입력해주세요!'); return; }
+
+  document.getElementById('gen-btn').disabled = true;
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('result-area').classList.remove('show');
+
+  const typeList = types.length ? types.join(', ') : '개념 정리, 빈칸 채우기, 정리 소감';
+
+  const prompt = `당신은 초등학교 수업 전문가입니다. 아래 정보를 바탕으로 초등학생용 수업 활동지 내용을 JSON으로 만들어주세요.
+
+[수업 정보]
+- 학년: ${grade || '미지정'}
+- 교과: ${subject || '미지정'}
+- 학습 목표/주제: ${topic}
+- 활동 유형: ${typeList}
+- 교과서 본문: ${textbook ? textbook : '없음 (일반적인 내용으로 생성)'}
+- 문항 수: ${questionCount ? '각 활동 유형별 총 ' + questionCount + '문항 내외로 구성' : '적절히 구성'}
+- 추가 요청: ${extra || '없음'}
+
+[출력 규칙]
+반드시 아래 JSON 형식만 반환하세요. 마크다운, 설명, 코드블록 전혀 쓰지 마세요.
+교과서 본문이 제공된 경우, 본문의 용어·개념·문장을 최대한 활용하여 문제를 만드세요.
+각 section의 type은 header/text/blank/ox/short/draw/feeling 중 하나입니다.
+
+{"title":"활동지 제목","sections":[{"type":"header","content":"섹션 제목"},{"type":"text","content":"설명 텍스트"},{"type":"blank","items":["문장에서 ___ 부분을 채우세요","또 다른 ___ 빈칸 문장"]},{"type":"ox","items":[{"q":"질문","answer":"O"},{"q":"질문","answer":"X"}]},{"type":"multiple","items":[{"q":"질문","choices":["보기1","보기2","보기3","보기4","보기5"],"answer":2}]},{"type":"unit_test","items":[{"q":"객관식 문제","choices":["보기1","보기2","보기3","보기4","보기5"],"answer":1,"score":2},{"q":"단답형 문제","answer":"정답","score":3},{"q":"서술형 문제","sample":"예시 답안","score":5}]},{"type":"short","question":"서술형 질문"},{"type":"draw","instruction":"그림 활동 안내"},{"type":"feeling","prompt":"오늘 배운 점을 써보세요."}]}
+
+위 형식으로 실제 수업 내용으로 채운 JSON을 반환하세요.
+추가 규칙:
+- blank items의 빈칸 정답은 괄호로 표시: "물은 (액체) 상태이다" 형태로 작성
+- ox items에 반드시 "answer":"O" 또는 "answer":"X" 포함
+- multiple items에 반드시 "answer":정답번호(1~5 숫자) 포함
+- short에 "sample":"예시 답안" 포함
+- unit_test 선택 시: 객관식(choices 포함)+단답형+서술형 혼합으로 10~15문항 구성, 각 문항에 score(배점) 포함, 총점 100점에 맞게 배점 조정`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 3000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    if (data.error) { alert('API 오류: ' + data.error.message); return; }
+
+    let raw = (data.content?.[0]?.text || '').trim();
+    // JSON 추출 (혹시 텍스트가 앞뒤에 붙어도 처리)
+    const match = raw.match(/\{[\s\S]*\}/);
+    if (!match) { alert('활동지 생성 오류:\n' + raw.slice(0,300)); return; }
+
+    let sheet;
+    try { sheet = JSON.parse(match[0]); }
+    catch(e) { alert('파싱 오류. 다시 시도해주세요.'); return; }
+
+    renderSheet(sheet, grade, subject);
+    document.getElementById('result-area').classList.add('show');
+
+  } catch(e) {
+    alert('오류: ' + (e.message || '알 수 없는 오류'));
+    console.error(e);
+  } finally {
+    document.getElementById('loading').classList.remove('show');
+    document.getElementById('gen-btn').disabled = false;
+    setTimeout(() => document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+}
+
+function renderSection(sec, num) {
+  // 2단 가능 유형: blank, ox, multiple
+  // 1단 전용 유형: header, text, short, draw, feeling
+  const TWO_COL = ['blank', 'ox', 'multiple'];
+  return TWO_COL.includes(sec.type);
+}
+
+function renderSheet(sheet, grade, subject) {
+  let num = 1;
+  let html = '';
+
+  // 상단 정보 칸
+  html += `
+    <div style="text-align:center; margin-bottom:24px;">
+      <h2 style="font-size:1.4rem; font-weight:900; color:#2d6a4f; margin-bottom:6px;">${sheet.title || '수업 활동지'}</h2>
+      <p style="color:#888; font-size:0.85rem;">${grade||''} ${subject||''}</p>
+    </div>
+    <div style="display:flex; gap:12px; margin-bottom:24px; border:1.5px solid #e5e0d5; border-radius:10px; padding:12px 18px; background:#faf9f7; font-size:0.88rem; flex-wrap:wrap;">
+      <span>학년 <span style="display:inline-block;border-bottom:1px solid #999;min-width:36px;">&nbsp;</span> 반</span>
+      <span>번호 <span style="display:inline-block;border-bottom:1px solid #999;min-width:36px;">&nbsp;</span></span>
+      <span>이름 <span style="display:inline-block;border-bottom:1px solid #999;min-width:60px;">&nbsp;</span></span>
+      <span>날짜 <span style="display:inline-block;border-bottom:1px solid #999;min-width:80px;">&nbsp;</span></span>
+    </div>
+  `;
+
+  const sections = sheet.sections || [];
+  let i = 0;
+
+  while (i < sections.length) {
+    const sec = sections[i];
+
+    if (sec.type === 'header') {
+      html += `<div style="background:#2d6a4f; color:#fff; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.92rem; margin:20px 0 10px;">📌 ${sec.content}</div>`;
+      i++; continue;
+    }
+
+    if (sec.type === 'text') {
+      html += `<p style="line-height:1.85; color:#333; margin-bottom:10px; font-size:0.92rem;">${sec.content}</p>`;
+      i++; continue;
+    }
+
+    if (sec.type === 'short') {
+      html += `<div style="margin-bottom:16px;">
+        <div style="font-size:0.92rem; margin-bottom:6px;"><b>${num++}.</b> ${sec.question}</div>
+        <div style="border:1.5px solid #e5e0d5; border-radius:8px; min-height:65px; padding:8px; background:#fff;"></div>
+      </div>`;
+      i++; continue;
+    }
+
+    if (sec.type === 'draw') {
+      html += `<div style="margin-bottom:16px;">
+        <div style="font-size:0.92rem; margin-bottom:6px;"><b>${num++}.</b> ${sec.instruction}</div>
+        <div style="border:1.5px dashed #ccc; border-radius:8px; min-height:110px; background:#fafafa; display:flex; align-items:center; justify-content:center; color:#ccc; font-size:0.85rem;">✏️ 여기에 그려보세요</div>
+      </div>`;
+      i++; continue;
+    }
+
+    if (sec.type === 'feeling') {
+      html += `<div style="margin-top:20px; background:#f0faf4; border-radius:10px; padding:14px;">
+        <div style="font-weight:700; color:#2d6a4f; margin-bottom:8px;">💬 ${sec.prompt}</div>
+        <div style="border:1.5px solid #c3e6cb; border-radius:8px; min-height:70px; background:#fff; padding:8px;"></div>
+      </div>`;
+      i++; continue;
+    }
+
+    if (sec.type === 'unit_test') {
+      const items = sec.items || [];
+      const totalScore = items.reduce((s,it) => s + (it.score||0), 0);
+      html += `<div style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:0.82rem; color:#888;">총 ${items.length}문항</div>
+        <div style="font-size:0.82rem; font-weight:700; color:#e76f51;">총점 ${totalScore}점</div>
+      </div>`;
+      items.forEach(item => {
+        const isObj = Array.isArray(item.choices);
+        const isShort = !isObj && !item.sample;
+        const isEssay = !isObj && !!item.sample;
+        html += `<div style="margin-bottom:18px; padding:12px 14px; border:1.5px solid #e5e0d5; border-radius:10px; background:#fafafa;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:${isObj?'10px':'6px'};">
+            <div style="font-size:0.92rem; font-weight:600;"><b>${num++}.</b> ${item.q}</div>
+            <span style="font-size:0.75rem; background:#f4a261; color:#fff; border-radius:10px; padding:2px 8px; white-space:nowrap; flex-shrink:0;">${item.score||0}점</span>
+          </div>`;
+        if (isObj) {
+          html += `<div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; padding-left:8px;">
+            ${(item.choices||[]).map((c,idx)=>
+              `<div style="display:flex; align-items:center; gap:6px; font-size:0.87rem;">
+                <span style="min-width:20px; height:20px; border:1.5px solid #bbb; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.75rem; color:#666; flex-shrink:0;">${idx+1}</span>
+                ${c}
+              </div>`
+            ).join('')}
+          </div>`;
+        } else if (isShort) {
+          html += `<div style="border-bottom:1.5px solid #ccc; min-width:120px; height:24px; margin-top:6px;"></div>`;
+        } else {
+          html += `<div style="border:1.5px solid #e5e0d5; border-radius:8px; min-height:60px; background:#fff; margin-top:6px;"></div>`;
+        }
+        html += `</div>`;
+      });
+      i++; continue;
+    }
+
+    // ── 2단 가능 유형: blank / ox / multiple ──
+    // 같은 유형이 연속되면 2단으로 묶기
+    if (['blank','ox','multiple'].includes(sec.type)) {
+      const next = sections[i+1];
+      const canPair = next && next.type === sec.type;
+
+      if (canPair) {
+        // 2단 래퍼 시작
+        html += `<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">`;
+        html += `<div>` + renderSectionContent(sec, num, 'left') + `</div>`;
+        const leftCount = countItems(sec);
+        num += leftCount;
+        html += `<div style="border-left:1px dashed #ddd; padding-left:16px;">` + renderSectionContent(next, num, 'right') + `</div>`;
+        num += countItems(next);
+        html += `</div>`;
+        i += 2;
+      } else {
+        html += renderSectionContent(sec, num, 'full');
+        num += countItems(sec);
+        i++;
+      }
+      continue;
+    }
+
+    i++;
+  }
+
+  document.getElementById('sheet-content').innerHTML = html;
+  renderAnswerSheet(sheet);
+}
+
+function renderAnswerSheet(sheet) {
+  const answers = [];
+  let num = 1;
+
+  for (const sec of (sheet.sections || [])) {
+    if (sec.type === 'unit_test') {
+      (sec.items||[]).forEach(item => {
+        const isObj = Array.isArray(item.choices);
+        const ans = isObj ? item.answer + '번' : (item.answer || item.sample || '—');
+        answers.push({ num: num++, type: isObj ? '객관식' : (item.sample ? '서술형' : '단답형'), answer: ans });
+      });
+    } else if (sec.type === 'blank') {
+      (Array.isArray(sec.items) ? sec.items : [sec.content||'']).forEach(item => {
+        // 밑줄 사이 텍스트를 정답으로 추출 (없으면 '-')
+        const match = (item||'').match(/\(([^)]+)\)/);
+        answers.push({ num: num++, type: '빈칸', answer: match ? match[1] : '—' });
+      });
+    } else if (sec.type === 'ox') {
+      (sec.items||[]).forEach(item => {
+        answers.push({ num: num++, type: 'OX', answer: item.answer || '—' });
+      });
+    } else if (sec.type === 'multiple') {
+      (sec.items||[]).forEach(item => {
+        answers.push({ num: num++, type: '선다형', answer: item.answer != null ? item.answer + '번' : '—' });
+      });
+    } else if (sec.type === 'short') {
+      answers.push({ num: num++, type: '서술형', answer: sec.sample || '(예시 답안 참고)' });
+    } else if (sec.type === 'draw') {
+      answers.push({ num: num++, type: '그림', answer: '(관찰 평가)' });
+    }
+  }
+
+  if (answers.length === 0) {
+    document.getElementById('answer-content').innerHTML = '';
+    return;
+  }
+
+  let html = `
+    <div style="page-break-before:always; padding-top:32px;" class="answer-sheet">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <div style="font-size:1rem; font-weight:900; color:#2d6a4f;">🗝️ 정답표</div>
+        <div style="font-size:0.78rem; color:#999; font-style:italic;">※ 인쇄 시 잘라서 보관하세요</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px;">
+        ${answers.map(a => `
+          <div style="border:1.5px solid #e5e0d5; border-radius:8px; padding:8px 10px; background:#fafafa; display:flex; gap:8px; align-items:center;">
+            <span style="min-width:24px; height:24px; background:#2d6a4f; color:#fff; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:700; flex-shrink:0;">${a.num}</span>
+            <div style="min-width:0;">
+              <div style="font-size:0.7rem; color:#999; margin-bottom:1px;">${a.type}</div>
+              <div style="font-size:0.88rem; font-weight:700; color:#333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${a.answer}">${a.answer}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+
+  document.getElementById('answer-content').innerHTML = html;
+}
+
+function countItems(sec) {
+  if (sec.type === 'blank') return Array.isArray(sec.items) ? sec.items.length : 1;
+  if (sec.type === 'ox') return (sec.items||[]).length;
+  if (sec.type === 'multiple') return (sec.items||[]).length;
+  if (sec.type === 'unit_test') return (sec.items||[]).length;
+  return 1;
+}
+
+function renderSectionContent(sec, startNum, side) {
+  let html = '';
+  let num = startNum;
+
+  if (sec.type === 'blank') {
+    const items = Array.isArray(sec.items) ? sec.items : [sec.content||''];
+    items.forEach(item => {
+      html += `<div style="margin-bottom:9px; font-size:0.88rem; line-height:1.6;"><b>${num++}.</b> ${(item||'').replace(/___+/g,'<span style="display:inline-block;border-bottom:1.5px solid #333;min-width:60px;">&nbsp;</span>')}</div>`;
+    });
+  }
+
+  if (sec.type === 'ox') {
+    (sec.items||[]).forEach(item => {
+      html += `<div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:9px; font-size:0.88rem; line-height:1.5;">
+        <span style="font-weight:700; min-width:18px;">${num++}.</span>
+        <span style="flex:1;">${item.q}</span>
+        <span style="border:1.5px solid #ccc; border-radius:6px; padding:1px 8px; white-space:nowrap; color:#888; font-size:0.82rem;">O / X</span>
+      </div>`;
+    });
+  }
+
+  if (sec.type === 'multiple') {
+    (sec.items||[]).forEach(item => {
+      html += `<div style="margin-bottom:14px;">
+        <div style="font-size:0.88rem; font-weight:600; margin-bottom:6px;"><b>${num++}.</b> ${item.q}</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; padding-left:8px;">
+          ${(item.choices||[]).map((c,idx)=>
+            `<div style="display:flex; align-items:center; gap:5px; font-size:0.82rem;">
+              <span style="min-width:18px; height:18px; border:1.5px solid #bbb; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.75rem; color:#666; flex-shrink:0;">${idx+1}</span>
+              <span>${c}</span>
+            </div>`
+          ).join('')}
+        </div>
+      </div>`;
+    });
+  }
+
+  return html;
+}
+
+// PDF
+function downloadPdf() {
+  const el = document.getElementById('sheet-content');
+  html2pdf().set({
+    margin: 12,
+    filename: '활동지.pdf',
+    html2canvas: { scale: 2, useCORS: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  }).from(el).save();
+}
+
+// Word
+function downloadDocx() {
+  const content = document.getElementById('sheet-content').innerHTML;
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:'맑은 고딕',sans-serif;font-size:11pt;}</style></head><body>${content}</body></html>`;
+  const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+  saveAs(blob, '활동지.doc');
+}
+</script>
+</body>
+</html>
